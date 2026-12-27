@@ -45,6 +45,7 @@ function open(index, imageContainer) {
   let imgs = imageContainer.querySelectorAll('img');
   if (imgs.length < index + 1) throw 'Index higher than total images'
   imgs[index].click();
+  document.querySelectorAll('#fullscreen').click();
 }
 
 export default {
