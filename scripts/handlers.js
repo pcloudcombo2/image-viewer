@@ -279,6 +279,11 @@ function viewerOpen(info) {
   document.getElementById('scroll-select').onclick = () => toggleScroll(info);
 }
 
+function close(event) {
+  prevent(event);
+  window.close();
+}
+
 export default {
   OSD,
   URLs,
@@ -287,4 +292,5 @@ export default {
   addSideBtns,
   fullscreenAlt,
   handleFiles,
+  close,
 }
