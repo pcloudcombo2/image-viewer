@@ -11,6 +11,7 @@ if (window.opener) window.opener.postMessage('ready', '*');
 
 function addHandlers() {
   document.getElementById('fullscreen').addEventListener('click', Handlers.fullscreenAlt);
+  document.getElementById('fullscreen').addEventListener('contextmenu', Handlers.close);
   document.getElementById('input').addEventListener('change', (e) => Handlers.handleFiles(e, imageContainer, osdContainer));
   document.getElementById('top').addEventListener('click', Handlers.top);
   document.getElementById('urls').addEventListener('click', Handlers.URLs.show);
