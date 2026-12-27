@@ -7,7 +7,7 @@ function check(data, imageContainer, osdContainer) {
     let transfer = process(data.urls);
     load(transfer, imageContainer, osdContainer);
     open(index, imageContainer);
-    if (window.opener) window.opener.postMessage('close', '*');
+    if (window.opener) setTimeout(() => { window.opener.postMessage('close', '*'); }, 100);
   } catch (error) {
     alert(error);
   }
