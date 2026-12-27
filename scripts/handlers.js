@@ -177,6 +177,7 @@ function addFullscreen(info) {
   button.id = 'fullscreen';
   button.textContent = 'Fullscreen';
   button.onclick = () => OSD.fullscreen(info);
+  button.oncontextmenu = close;
   document.body.appendChild(button);
 }
 
