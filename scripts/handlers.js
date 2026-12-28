@@ -154,9 +154,15 @@ function top(event) {
 }
 
 function fullscreenAlt() {
-  let toggle = document.querySelector('div[title="Toggle full page"]');
-  toggle?.dispatchEvent(new PointerEvent('pointerdown'));
-  toggle?.dispatchEvent(new PointerEvent('pointerup'));
+  try {
+    let toggle = document.querySelector('div[title="Toggle full page"]');
+    toggle?.dispatchEvent(new PointerEvent('pointerdown'));
+    toggle?.dispatchEvent(new PointerEvent('pointerup'));
+  } catch (error) {
+    let toggle = document.querySelector('div[title="Toggle full page"]');
+    toggle?.dispatchEvent(new PointerEvent('pointerdown'));
+    toggle?.dispatchEvent(new PointerEvent('pointerup'));
+  }
 }
 
 function addSideBtns(info) {
