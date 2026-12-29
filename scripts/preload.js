@@ -7,8 +7,8 @@ function check(data, imageContainer, osdContainer) {
     let transfer = process(data.urls);
     load(transfer, imageContainer, osdContainer);
     open(index, imageContainer);
-    if (!document.fullscreenElement) Handlers.fullscreenAlt();
     if (window.opener) window.opener.postMessage('close', '*');
+    setTimeout(() => { if (!document.fullscreenElement) Handlers.fullscreenAlt() }, 250);
   } catch (error) {
     alert(error);
   }
