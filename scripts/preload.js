@@ -8,7 +8,6 @@ function check(data, imageContainer, osdContainer) {
     load(transfer, imageContainer, osdContainer);
     open(index, imageContainer);
     if (window.opener) window.opener.postMessage('close', '*');
-    setTimeout(() => { if (!document.fullscreenElement) Handlers.fullscreenAlt() }, 250);
   } catch (error) {
     alert(error);
   }
