@@ -160,6 +160,7 @@ function fullscreenAlt(num = 0) {
     toggle?.dispatchEvent(new PointerEvent('pointerdown'));
     toggle?.dispatchEvent(new PointerEvent('pointerup'));
   } catch (error) {
+    console.log(num, 'retrying fullscreen');
     fullscreenAlt(++num);
   }
 }
