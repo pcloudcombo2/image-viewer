@@ -51,6 +51,7 @@ function open(index, imageContainer) {
 
 function checkOpener() {
   if (!window.opener) return;
+  window.opener.postMessage('close', '*');
   if (!document.fullscreenElement) {
     document.addEventListener('fullscreenchange', () => {
       if (document.fullscreenElement) window.wentFullscreen = true;
@@ -63,7 +64,6 @@ function checkOpener() {
       Handlers.fullscreenAlt();
     }, 100);
   }
-  window.opener.postMessage('close', '*');
 }
 
 export default {
