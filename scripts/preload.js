@@ -58,7 +58,7 @@ function checkOpener() {
     });
     let counter = 0;
     let interval = setInterval(() => {
-      if (counter > 100 || window.wentFullscreen) return clearInterval(interval);
+      if (window.wentFullscreen) return clearInterval(interval);
       console.log(counter, 'trying fullscreen');
       counter++;
       Handlers.fullscreenAlt();
