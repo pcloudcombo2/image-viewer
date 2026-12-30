@@ -7,7 +7,7 @@ function check(data, imageContainer, osdContainer) {
     let transfer = process(data.urls);
     load(transfer, imageContainer, osdContainer);
     open(index, imageContainer);
-    if (window.opener) window.opener.postMessage('close', '*');
+    checkOpener();
   } catch (error) {
     alert(error);
   }
@@ -47,6 +47,23 @@ function open(index, imageContainer) {
   if (imgs.length < index + 1) throw 'Index higher than total images'
   imgs[index].click();
   document.querySelector('#fullscreen').click();
+}
+
+function checkOpener() {
+  if (!window.opener) return;
+  if (!document.fullscreenElement) {
+    document.addEventListener('fullscreenchange', () => {
+      if (document.fullscreenElement) window.wentFullscreen = true;
+    });
+    let counter = 0;
+    let interval = setInterval(() => {
+      if (counter > 100 || window.wentFullscreen) return clearInterval(interval);
+      console.log(counter, 'trying fullscreen');
+      counter++;
+      Handlers.fullscreenAlt();
+    }, 100);
+  }
+  window.opener.postMessage('close', '*');
 }
 
 export default {
