@@ -64,6 +64,7 @@ function checkOpener() {
       Handlers.fullscreenAlt();
     }, 100);
   }
+  document.addEventListener('contextmenu', e => { if (window.wentFullscreen) Handlers.close(e) });
 }
 
 export default {
