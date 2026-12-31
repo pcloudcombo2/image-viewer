@@ -56,7 +56,9 @@ function checkOpener() {
     document.addEventListener('fullscreenchange', () => {
       if (document.fullscreenElement) {
         window.wentFullscreen = true;
-        document.addEventListener('contextmenu', e => { if (window.wentFullscreen) Handlers.close(e) }, true);
+        setTimeout(() => {
+          document.addEventListener('contextmenu', e => { if (window.wentFullscreen) Handlers.close(e) }, true);
+        }, 1000);
       }
     });
     let counter = 0;
