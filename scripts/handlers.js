@@ -263,7 +263,6 @@ function showImg(src, osdContainer) {
     showFlipControl: true,
     navigatorPosition: 'BOTTOM_RIGHT',
     sequenceMode: true,
-    homeFillsViewer: true,
     gestureSettingsMouse: {
       scrollToZoom: true
     },
