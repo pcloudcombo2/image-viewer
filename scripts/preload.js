@@ -54,17 +54,18 @@ function checkOpener() {
   window.opener.postMessage('close', '*');
   if (!document.fullscreenElement) {
     document.addEventListener('fullscreenchange', () => {
-      if (document.fullscreenElement) window.wentFullscreen = true;
+      if (document.fullscreenElement) {
+        window.wentFullscreen = true;
+        document.addEventListener('contextmenu', e => { if (window.wentFullscreen) Handlers.close(e) }, true);
+      }
     });
     let counter = 0;
     let interval = setInterval(() => {
       if (window.wentFullscreen) return clearInterval(interval);
-      console.log(counter, 'trying fullscreen');
       counter++;
       Handlers.fullscreenAlt();
     }, 100);
   }
-  document.addEventListener('contextmenu', e => { if (window.wentFullscreen) Handlers.close(e) }, true);
 }
 
 export default {
